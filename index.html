@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saguna EVCS | EV Charging Calculator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-animation"></div>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="logo">
+                ⚡
+            </div>
+
+            <h1>Saguna EVCS</h1>
+
+            <p>
+                EV Charging Time & Cost Calculator
+            </p>
+
+        </header>
+
+        <!-- Calculator Card -->
+        <section class="card">
+
+            <h2>Charging Details</h2>
+
+            <!-- Battery Capacity -->
+            <div class="input-group">
+
+                <label for="battery">
+                    Battery Capacity (kWh)
+                </label>
+
+                <input
+                    type="number"
+                    id="battery"
+                    placeholder="Example: 45"
+                    min="1"
+                >
+
+            </div>
+
+            <!-- Current SOC -->
+            <div class="input-group">
+
+                <div class="label-row">
+
+                    <label>
+                        Current Charge
+                    </label>
+
+                    <span id="currentValue">
+                        20%
+                    </span>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="currentSOC"
+                    min="0"
+                    max="100"
+                    value="20"
+                >
+
+            </div>
+
+            <!-- Target SOC -->
+            <div class="input-group">
+
+                <div class="label-row">
+
+                    <label>
+                        Target Charge
+                    </label>
+
+                    <span id="targetValue">
+                        80%
+                    </span>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="targetSOC"
+                    min="0"
+                    max="100"
+                    value="80"
+                >
+
+            </div>
+
+            <!-- Charger Power -->
+            <div class="input-group">
+
+                <label>
+                    Charger Power
+                </label>
+
+                <div class="charger-grid">
+
+                    <button class="charger-btn active" data-power="7.2">
+                        7.2 kW
+                    </button>
+
+                    <button class="charger-btn" data-power="11">
+                        11 kW
+                    </button>
+
+                    <button class="charger-btn" data-power="22">
+                        22 kW
+                    </button>
+
+                    <button class="charger-btn" data-power="30">
+                        30 kW
+                    </button>
+
+                    <button class="charger-btn" data-power="60">
+                        60 kW
+                    </button>
+
+                    <button class="charger-btn" data-power="120">
+                        120 kW
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Rate -->
+            <div class="input-group">
+
+                <label for="rate">
+                    Electricity Rate (₹ / kWh)
+                </label>
+
+                <input
+                    type="number"
+                    id="rate"
+                    value="20"
+                >
+
+            </div>
+
+            <!-- Efficiency -->
+            <div class="input-group">
+
+                <label for="efficiency">
+                    Charging Efficiency
+                </label>
+
+                <select id="efficiency">
+
+                    <option value="0.85">
+                        85%
+                    </option>
+
+                    <option value="0.90">
+                        90%
+                    </option>
+
+                    <option value="0.95" selected>
+                        95%
+                    </option>
+
+                    <option value="1">
+                        100%
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Button -->
+            <button id="calculateBtn">
+
+                ⚡ Calculate
+
+            </button>
+
+        </section>
+
+        <!-- Results -->
+        <section class="result-card">
+
+            <h2>Charging Summary</h2>
+
+            <div class="result-grid">
+
+                <div class="result-box">
+
+                    <span class="title">
+                        Energy Required
+                    </span>
+
+                    <h3 id="energyResult">
+                        --
+                    </h3>
+
+                </div>
+
+                <div class="result-box">
+
+                    <span class="title">
+                        Charging Time
+                    </span>
+
+                    <h3 id="timeResult">
+                        --
+                    </h3>
+
+                </div>
+
+                <div class="result-box">
+
+                    <span class="title">
+                        Charging Cost
+                    </span>
+
+                    <h3 id="costResult">
+                        --
+                    </h3>
+
+                </div>
+
+                <div class="result-box">
+
+                    <span class="title">
+                        Estimated Finish
+                    </span>
+
+                    <h3 id="finishResult">
+                        --
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Battery Visualization -->
+        <section class="battery-section">
+
+            <div class="battery">
+
+                <div class="battery-level" id="batteryLevel"></div>
+
+            </div>
+
+            <span id="batteryPercent">
+
+                20%
+
+            </span>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+
+            Powered by
+            <span>Saguna EVCS</span>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -235,6 +235,6 @@ window.onload=()=>{
 
     batteryInput.value=45;
 
-    rateInput.value=20;
+    rateInput.value=25;
 
 };
